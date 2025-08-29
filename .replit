@@ -1,0 +1,40 @@
+entrypoint = "main.dart"
+modules = ["dart-3.3", "nodejs-20"]
+
+[nix]
+channel="stable-24_05"
+
+[deployment]
+run = ["dart", "main.dart"]
+deploymentTarget = "cloudrun"
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "StudyGenius Dart"
+
+[[workflows.workflow]]
+name = "StudyGenius Dart"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd web && http-server -p 5000 -a 0.0.0.0 -c-1"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
